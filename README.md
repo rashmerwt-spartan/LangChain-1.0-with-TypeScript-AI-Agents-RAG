@@ -1,63 +1,54 @@
-# Hi, I'm a QA Engineer | Playwright Automation | TypeScript | AI-Assisted Testing | SDET 👋
+# LangChain 1.0 with TypeScript – AI Agents & RAG
 
-Welcome to my GitHub!
+This repository contains my hands-on work with LangChain 1.0 and TypeScript, exploring how to build AI agents, connect them with tools, work with external data, and create automated workflows.
 
-I'm a Quality Assurance professional with **6 years of experience in software testing**, specialising in Manual, Functional, Regression, Integration and API Testing.
+I've been working through different concepts, implementing examples and experimenting with how LLMs can interact with tools, retrieve information, and handle real-world tasks.
 
-Currently, I'm strengthening my expertise in **Test Automation Engineering with Playwright and TypeScript**, while exploring how AI tools and intelligent agents can enhance the software testing lifecycle.
+## What I've Learned & Implemented
 
-I believe in combining strong testing fundamentals with modern automation practices to build reliable, scalable and efficient testing solutions.
+- **AI Agents with LangChain:** Building agents using tools, memory, prompts, and different model configurations.
+- **Custom Tools & Zod:** Creating custom tools, defining input schemas with Zod, and allowing LLMs to select and execute tools based on the task.
+- **Prompts & Middleware:** Working with dynamic system prompts, middleware, and context injection to control agent behaviour and improve responses.
+- **RAG Pipelines:** Building document-based retrieval workflows using embeddings, vector stores, similarity search, and document loaders.
+- **External Integrations:** Connecting LangChain agents with external APIs, databases, and MCP servers to perform different tasks.
+- **LangGraph Deployment:** Exploring agent server deployment, environment configuration, tracing, and safety guardrails.
 
-### 💻 Technical Skills
+## Tech Stack
 
-**Testing & Quality Engineering**
-- Manual, Functional, Regression & Integration Testing
-- API Testing using Postman
-- Test Case Design, Execution & Defect Management
-- SQL & Backend Validation
-- Agile, SDLC & STLC
+- TypeScript
+- Node.js
+- LangChain 1.0
+- LangGraph
+- Zod
+- MCP (Model Context Protocol)
+- Ollama / LLM Providers
+- Embeddings & Vector Stores
 
-**Automation & Programming**
-- Playwright with TypeScript
-- End-to-End Test Automation
-- Page Object Model (POM)
-- Reusable Test Components & Automation Framework Design
+## Project Structure
 
-**AI & Intelligent Test Automation**
-- GitHub Copilot for AI-assisted test creation and code optimisation
-- AI-assisted Test Case Generation
-- Playwright Test Agents – Planner, Generator & Healer
-- Playwright MCP
-- Chrome DevTools MCP
-- Prompt Engineering for QA
+```text
+LangChain-1.0-with-TypeScript-AI-Agents-RAG/
+│
+├── agents/
+├── tools/
+├── prompts/
+├── rag/
+├── mcp/
+├── langgraph/
+├── package.json
+├── .env.example
+├── .gitignore
+└── README.md
+```
 
-**Tools & Technologies**
-- Jira | Postman | Git | GitHub
-- GitHub Actions | Jenkins
-- SQL | CI/CD Fundamentals
+*The structure may change as more examples and implementations are added.*
 
-### 🚀 Currently Building & Exploring
+## Notes
 
-- Developing hands-on Playwright automation projects using TypeScript.
-- Building reusable and maintainable automation frameworks.
-- Using GitHub Copilot to generate, review and improve test scripts.
-- Exploring AI agents for test planning, generation and execution.
-- Experimenting with MCP-based browser automation.
-- Integrating automated tests into CI/CD pipelines.
-- Strengthening API automation and backend validation skills.
+This is an ongoing learning and practice repository. I'm adding implementations as I explore new concepts, test different approaches, and get more comfortable building AI applications with LangChain and TypeScript.
 
-### 📂 What You'll Find in My Repositories
+The focus is on understanding how the individual components work and how they come together to build useful AI-powered applications.
 
-- Playwright automation projects and frameworks
-- Practical test automation examples
-- AI-assisted test case generation
-- GitHub Copilot prompts and experiments
-- AI agent and MCP testing workflows
-- API testing and SQL validation
-- Learning notes, implementation examples and documentation
+---
 
-### 🎯 My Learning Journey
-
-Continuously evolving from traditional QA practices towards modern SDET and AI-driven Quality Engineering.
-
-**Learning | Building | Automating | Improving** 🚀
+*Learning by building and experimenting.*
