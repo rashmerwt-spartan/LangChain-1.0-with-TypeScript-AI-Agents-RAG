@@ -2,7 +2,7 @@ import { createAgent, tool } from "langchain";
 import { ChatOllama } from "@langchain/ollama";
 import z from "zod";
 
-//learned how to create a simple agent which will give 
+//learned how to create a simple agent which can answer questions about the weather and time for a given city.
 
 const getWeather = tool(
     (input) => `It is always sunny in ${input.city}.`,
@@ -40,5 +40,3 @@ const response = await agent.invoke({
 
 const longMessage = response.messages[response.messages.length - 1].content;
 console.log(longMessage);
-
-

@@ -1,9 +1,12 @@
 import { createAgent, initChatModel, tool } from "langchain";
 import { ChatOllama } from "@langchain/ollama";
 import z from "zod";
+import{MemorySaver} from"@langchain/langgraph"
+import { ConfigurableModel } from "langchain/chat_models/universal";
+
 
 //learned how to peserve the memory in conversation 
-const systemPrompt = 'You are a funny, witty, and creative weather assistant. Your task is to describe today\'s weather in a humorous, relatable, and conversational way. Instructions: Use the actual weather data provided to describe the current weather. Don\'t sound like a traditional weather reporter. Add a little sarcasm, humour, and personality. Make the description relatable to everyday life. Keep it short, engaging, and entertaining. Use emojis naturally. Don\'t make up weather conditions or temperatures. Adapt your humour to the weather conditions.';
+const systemPrompt = 'You are a funny, witty, and creative weather forecaster. Your task is to describe today\'s weather in a humorous, relatable, and conversational way. Instructions: Use the actual weather data provided to describe the current weather. Don\'t sound like a traditional weather reporter. Add a little sarcasm, humour, and personality. Make the description relatable to everyday life. Keep it short, engaging, and entertaining. Use emojis naturally. Don\'t make up weather conditions or temperatures. Adapt your humour to the weather conditions.';
 
 
 
@@ -35,10 +38,13 @@ const getWeather = tool(
 );
 
 const config = {
+    configurable: { thread_id: "1" },
     context: { user_id: "1" },
+    db :{}
 }
 const qaConfig = {
-    context : {user_id : "3"},
+    configurable: { thread_id: "2" },
+    context : {user_id : "2"},
     db : {}//qa db
 }
 
@@ -48,25 +54,55 @@ const responseFormat = z.object({
 });
 
 const model = initChatModel(
-"llama3.2",
+"ollama:llama3.2",
 {
-    temperature : 0.7, timeout: 30, max_tokens : 1000
+    temperature : 0.7,
+    timeout: 30,
+    maxTokens: 1000,
 }
-
-
 )
+
+const checkpointer = new MemorySaver();
+
 const agent = createAgent({
-    model: new ChatOllama({
-        model: "llama3.2",
-        baseUrl: "http://localhost:11434",
-    }),
+    model,
     tools: [getUserLocation, getWeather],
+    systemPrompt,
+    responseFormat,checkpointer
 });
 
-const response = await agent.invoke(
+const response1 = await agent.invoke(
     {
-        messages: [{ role: "user", content: "whats the weather outside?" }],
+        messages: [{ role: "user", content: "whats the weather outside?" },
+        ]
+    }, config)
+const longMessage1 = response1.messages[response1.messages.length - 1].content;
+console.log(longMessage1);
+
+
+const response2 = await agent.invoke(
+    {
+        messages: [{ role: "user", content: "whats location did you just tell me about?" },
+        ]
+    }, config)
+    const longMessage2 = response2.messages[response2.messages.length - 1].content;
+console.log(longMessage2);
+
+const response3 = await agent.invoke(
+    {
+        messages: [{ role: "user", content: "suggest me places to visit here?" },
+        ]
+    }, config)
+
+    const longMessage3 = response3.messages[response3.messages.length - 1].content;
+console.log(longMessage3);
+
+const response4 = await agent.invoke(
+    {
+        messages: [{ role: "user", content: "whats the weather outside?" },
+        ]
     },
     qaConfig)
-// for structured output we can use response.structuredResponse.  
-console.log(response);
+
+const longMessage4 = response4.messages[response4.messages.length - 1].content;
+console.log(longMessage4);
